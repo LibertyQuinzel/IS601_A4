@@ -246,15 +246,29 @@ class DivideCalculation(Calculation):
         # Calls the division method from the Operation module to perform the division.
         return Operation.division(self.a, self.b)
 
-# @CalculationFactory.register_calculation('power')
-# class PowerCalculation(Calculation):
-#     """
-#     MultiplyCalculation represents a multiplication operation.
-    
-#     By encapsulating the multiplication logic here, we achieve a clear separation of 
-#     concerns, making it easy to adjust the multiplication logic without affecting other calculations.
-#     """
+@CalculationFactory.register_calculation('power')
+class PowerCalculation(Calculation):
+  """
+  PowerCalculation represents an exponentiation operation (a ** b).
 
-#     def execute(self) -> float:
-#         # Calls the multiplication method from the Operation module to perform the multiplication.
-#         return Operation.power(self.a, self.b) # pragma: no cover
+  This class delegates to `Operation.power` for the actual calculation.
+  """
+
+  def execute(self) -> float:
+    # Delegate exponentiation to the Operation class.
+    return Operation.power(self.a, self.b)
+
+
+@CalculationFactory.register_calculation('modulus')
+class ModulusCalculation(Calculation):
+  """
+  ModulusCalculation represents the modulus (remainder) operation.
+
+  Delegates to `Operation.modulus` for the actual computation.
+  """
+
+  def execute(self) -> float:
+    # Before performing modulus, check if `b` is zero to avoid undefined operation.
+    if self.b == 0:
+      raise ZeroDivisionError("Cannot perform modulus by zero.")
+    return Operation.modulus(self.a, self.b)

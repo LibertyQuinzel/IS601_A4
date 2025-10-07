@@ -338,6 +338,28 @@ def test_division_with_zero_numerator():
 
 
 # -----------------------------------------------------------------------------------
+# Test Power Method
+# -----------------------------------------------------------------------------------
+
+def test_power_positive_exponent():
+    """Test power with positive exponent."""
+    a = 2.0
+    b = 3.0
+    expected_result = 8.0
+    result = Operation.power(a, b)
+    assert result == expected_result
+
+
+def test_power_negative_exponent():
+    """Test power with negative exponent."""
+    a = 2.0
+    b = -1.0
+    expected_result = 0.5
+    result = Operation.power(a, b)
+    assert result == expected_result
+
+
+# -----------------------------------------------------------------------------------
 # Test Invalid Input Types (Negative Testing)
 # -----------------------------------------------------------------------------------
 
@@ -346,6 +368,7 @@ def test_division_with_zero_numerator():
     (Operation.subtraction, 10.0, '5', TypeError),
     (Operation.multiplication, '10', '5', TypeError),
     (Operation.division, 10.0, '5', TypeError),
+    (Operation.power, 2.0, '3', TypeError),
 ])
 def test_operations_invalid_input_types(calc_method, a, b, expected_exception):
     """

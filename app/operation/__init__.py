@@ -132,4 +132,42 @@ class Operation:
             raise ValueError("Division by zero is not allowed.")  # Raises an error if division by zero is attempted.
         return a / b  # Divides `a` by `b` and returns the quotient.
 
+    @staticmethod
+    def power(a: float, b: float) -> float:
+        """
+        Raises `a` to the power of `b` and returns the result.
+
+        Parameters:
+        - `a (float)`: The base number.
+        - `b (float)`: The exponent.
+
+        Returns:
+        - `float`: The result of `a ** b`.
+
+        Notes:
+        - This follows the same design as the other static methods in this class.
+        - Type errors will naturally surface if non-numeric types are passed, keeping
+          behavior consistent with the rest of the Operation API.
+        """
+        return a ** b
+
+    @staticmethod
+    def modulus(a: float, b: float) -> float:
+        """
+        Returns the remainder of dividing `a` by `b` (a % b).
+
+        Parameters:
+        - `a (float)`: The dividend.
+        - `b (float)`: The divisor.
+
+        Returns:
+        - `float`: The remainder when `a` is divided by `b`.
+
+        Raises:
+        - `ValueError`: If `b` is zero, as modulus by zero is undefined.
+        """
+        if b == 0:
+            raise ValueError("Modulus by zero is not allowed.")
+        return a % b
+
     

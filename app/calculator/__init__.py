@@ -33,6 +33,8 @@ Usage:
         subtract  : Subtracts the second number from the first.
         multiply  : Multiplies two numbers.
         divide    : Divides the first number by the second.
+        power     : Raises the first number to the power of the second.
+        modulus   : Returns the remainder of dividing the first number by the second.
 
 Special Commands:
     help      : Display this help message.
@@ -44,6 +46,8 @@ Examples:
     subtract 15.5 3.2
     multiply 7 8
     divide 20 4
+    power 3 2
+    modulus 7 3
     """
     print(help_message)
 
